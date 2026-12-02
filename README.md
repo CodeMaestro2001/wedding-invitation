@@ -15,7 +15,7 @@ The RSVP page writes through the public anon key; row-level security permits ins
 ## Customize
 
 - Edit names, date, venue, schedule, dress code, story, RSVP deadline and guest limit in `lib/invitation.ts`.
-- Replace the gallery and section images in `public/images/`; replace the opening, hero and story videos in `public/media/` with your own clips, keeping the filenames or updating the paths in `components/invitation.tsx`.
+- Replace the gallery and section images in `public/images/`; replace the opening, hero and story videos and looping music in `public/media/` with your own media, keeping the filenames or updating the paths in `components/invitation.tsx`. Background music starts when guests open the seal and can be toggled afterward.
 - Keep the RSVP guest limit in `lib/invitation.ts` and `supabase/schema.sql` in sync.
 - The event countdown and calendar file use the date’s explicit `+05:30` Sri Lanka offset.
 

@@ -51,14 +51,36 @@ export function Invitation() {
   const [openingPlaying, setOpeningPlaying] = useState(false);
   const [openingLeaving, setOpeningLeaving] = useState(false);
   const openingVideo = useRef<HTMLVideoElement>(null);
+  const backgroundMusic = useRef<HTMLAudioElement>(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
   function playOpening() {
     if (openingPlaying) return;
     setOpeningPlaying(true);
+    const music = backgroundMusic.current;
+    if (music) {
+      void music.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false));
+    }
     openingVideo.current?.play().catch(() => finishOpening());
   }
   function finishOpening() {
     setOpeningLeaving(true);
     window.setTimeout(() => setOpening(false), 650);
+  }
+  function downloadCalendar() {
+    const link = document.createElement("a");
+    link.href = calendarUrl();
+    link.download = "pasindu-and-anjali.ics";
+    link.click();
+  }
+  function toggleMusic() {
+    const music = backgroundMusic.current;
+    if (!music) return;
+    if (music.paused) {
+      void music.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false));
+    } else {
+      music.pause();
+      setMusicPlaying(false);
+    }
   }
   useEffect(() => {
     if (!opening) return;
@@ -66,14 +88,17 @@ export function Invitation() {
     return () => { document.body.style.overflow = ""; };
   }, [opening]);
   return <main>
-    {opening && <div className={`opening-overlay ${openingLeaving ? "leaving" : ""}`}>
-      <div className="opening-card">
+    <audio ref={backgroundMusic} src="/media/music.mp3" loop preload="auto" />
+    {opening && <div className={`opening-overlay ${openingPlaying ? "opening-playing" : ""} ${openingLeaving ? "leaving" : ""}`} role="button" tabIndex={0} aria-label="Tap the seal to open the invitation" onClick={playOpening} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); playOpening(); } }}>
+      <div className="opening-device"><div className="opening-card">
+        <div className="device-status" aria-hidden="true"><b>9:41</b><span className="device-signal"><i /><i /><i /><i /></span><span className="device-wifi">◔</span><span className="device-battery" /></div>
+        <span className="device-island" aria-hidden="true" />
         <video ref={openingVideo} className="opening-film" src="/media/opening-v4.mp4" poster="/media/opening-poster.webp" muted playsInline preload="auto" onEnded={finishOpening} aria-hidden="true" />
-        <button className="opening-trigger" onClick={playOpening} aria-label="Tap the seal to open the invitation"><span>♥</span></button>
         <div className="opening-copy"><span>Dear Mr &amp; Mrs Silva</span><small>{openingPlaying ? "Opening your invitation…" : "Tap the seal to open"}</small></div>
-      </div>
-      <button className="opening-skip" onClick={finishOpening}>Skip intro</button>
+        <div className="device-home" aria-hidden="true"><span /></div>
+      </div></div>
     </div>}
+    {!opening && <button type="button" className="music-toggle" onClick={toggleMusic} aria-label={musicPlaying ? "Turn music off" : "Turn music on"} aria-pressed={musicPlaying}><span aria-hidden="true">♫</span>{musicPlaying ? "Music on" : "Music off"}</button>}
 
     <section className="hero">
       <video className="hero-film" src="/media/hero-homecoming.mp4" poster="/media/hero-poster.jpg" muted loop playsInline autoPlay preload="auto" aria-hidden="true" />
@@ -86,13 +111,13 @@ export function Invitation() {
 
     <section className="story section"><div className="story-art"><img className="story-book" src="/images/story-book.webp" alt="" /><div className="art-inner"><video src="/media/story-couple.webm" poster="/media/story-poster.webp" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" /><span>Our story</span><b>{invitation.couple.initials}</b><small>A love in bloom</small></div></div><div className="story-copy"><p className="eyebrow">How it began</p><h2>A story still<br /><em>unfolding.</em></h2><p>{invitation.story}</p><div className="signature">With love, {invitation.couple.first} & {invitation.couple.second}</div></div></section>
 
-    <section className="celebration section" id="celebration"><p className="eyebrow">{invitation.event.dateLabel}</p><h2>The <em>celebration</em></h2><div className="timeline">{invitation.schedule.map((item, index) => <article className="timeline-item" key={item.title}><span className="timeline-number">0{index + 1}</span><div><p className="time">{item.time}</p><h3>{item.title}</h3><p>{item.detail}</p><small>{invitation.event.venue}</small></div></article>)}</div><a className="button button-outline" href={calendarUrl()} download="pasindu-and-anjali.ics">Save our date</a></section>
+    <section className="celebration section" id="celebration"><p className="eyebrow">{invitation.event.dateLabel}</p><h2>The <em>celebration</em></h2><div className="timeline">{invitation.schedule.map((item, index) => <article className="timeline-item" key={item.title}><span className="timeline-number">0{index + 1}</span><div><p className="time">{item.time}</p><h3>{item.title}</h3><p>{item.detail}</p><small>{invitation.event.venue}</small></div></article>)}</div><button type="button" className="button button-outline" onClick={downloadCalendar}>Save our date</button></section>
 
     <section className="dress section"><div className="dress-photo" role="img" aria-label="Evening formal attire inspiration" /><div><p className="eyebrow">What to wear</p><h2>Evening <em>formal</em></h2><p>{invitation.dressCode}</p><div className="swatches"><span /><span /><span /><span /></div></div></section>
 
     <section className="gallery section"><p className="eyebrow">Moments we treasure</p><h2>Our <em>little world</em></h2><div className="gallery-grid">{invitation.gallery.map((photo, i) => <figure className={`gallery-photo photo-${i + 1}`} key={photo.label} style={{ backgroundImage: `linear-gradient(180deg,transparent 45%,rgba(44,28,28,.35)),url('${photo.image}')` }}><figcaption>{photo.label}</figcaption></figure>)}</div><p className="photo-note">Replace these sample photographs in <code>public/images</code> with your own.</p></section>
 
-    <section className="venue section"><p className="eyebrow">Where we celebrate</p><h2>The <em>venue</em></h2><div className="venue-card"><img className="venue-image" src="/images/hotel.webp" alt="The celebration venue" /><div className="venue-icon">⌖</div><h3>{invitation.event.venue}</h3><p>{invitation.event.address}</p><a className="text-link" href={invitation.event.mapsUrl} target="_blank" rel="noreferrer">Open in Maps ↗</a></div></section>
+    <section className="venue section"><p className="eyebrow">Where we celebrate</p><h2>The <em>venue</em></h2><div className="venue-card"><div className="venue-icon">⌖</div><h3>{invitation.event.venue}</h3><p>{invitation.event.address}</p><a className="text-link" href={invitation.event.mapsUrl} target="_blank" rel="noreferrer">Open in Maps ↗</a></div></section>
 
     <section className="rsvp section" id="rsvp"><p className="eyebrow">Kindly reply by {invitation.event.rsvpDeadline}</p><h2>Will you <em>join us?</em></h2><p className="intro">It would mean so much to have you with us. Please let us know if you can join the celebration.</p><RSVP /></section>
 

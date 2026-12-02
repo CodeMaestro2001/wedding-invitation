@@ -12,9 +12,9 @@ export const invitation = {
     dateLabel: "Saturday, 30 January 2027",
     rsvpDeadline: "10 January 2027",
     maxGuests: 4,
-    venue: "The Kingsbury Colombo",
-    address: "48 Janadhipathi Mawatha, Colombo 01, Sri Lanka",
-    mapsUrl: "https://maps.google.com/?q=The+Kingsbury+Colombo",
+    venue: "Ananda Caterers",
+    address: "3787+HG2, Kegalle-Bulathkohupitiya-Karawanella Hwy, Ruwanwella, Sri Lanka",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=7.0541%2C80.2576",
   },
   schedule: [
     { time: "7:00 PM", title: "Homecoming reception", detail: "Arrival, welcome drinks and toasts" },
