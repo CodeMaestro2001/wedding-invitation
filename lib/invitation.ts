@@ -21,12 +21,12 @@ export const invitation = {
   dressCode: "Evening formal. We would love to see you in red, blush, champagne or ivory.",
   story: "Some stories begin with a chance meeting. Ours grew into a friendship, a love, and a home we cannot wait to celebrate with you.",
   gallery: [
-    { label: "A quiet moment", image: "/images/gallery-1-veranda.webp" },
-    { label: "Together", image: "/images/gallery-2-rings.webp" },
-    { label: "A little adventure", image: "/images/gallery-3-steps.webp" },
-    { label: "The two of us", image: "/images/gallery-4-beach.webp" },
-    { label: "Our favourite day", image: "/images/gallery-5-letter.webp" },
-    { label: "Always", image: "/images/gallery-6-arches.webp" },
+    { image: "/images/g2.webp", alt: "Dilumika and Pasindu standing together under a floral arch" },
+    { image: "/images/g5.webp", alt: "Dilumika and Pasindu touching foreheads beside her bouquet" },
+    { image: "/images/g4.webp", alt: "Dilumika and Pasindu walking hand in hand" },
+    { image: "/images/g1.webp", alt: "Close portrait of Dilumika and Pasindu with a bouquet" },
+    { image: "/images/g3.webp", alt: "Dilumika and Pasindu seated together among flowers" },
+    { image: "/images/g6.webp", alt: "Dilumika and Pasindu standing side by side in front of flowers" },
   ],
 };
 

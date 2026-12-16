@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { WeddingDateReveal } from "./wedding-date-reveal";
 import { invitation, calendarUrl, weddingDateLabel, weddingTimeLabel, weddingDateParts } from "@/lib/invitation";
@@ -164,7 +165,23 @@ export function Invitation() {
 
     <section className="dress section"><div className="dress-photo" role="img" aria-label="Evening formal attire inspiration" /><div><p className="eyebrow">What to wear</p><h2>Evening <em>formal</em></h2><p>{invitation.dressCode}</p><div className="swatches"><span /><span /><span /><span /></div></div></section>
 
-    <section className="gallery section"><p className="eyebrow">Moments we treasure</p><h2>Our <em>little world</em></h2><div className="gallery-grid">{invitation.gallery.map((photo, i) => <figure className={`gallery-photo photo-${i + 1}`} key={photo.label} style={{ backgroundImage: `linear-gradient(180deg,transparent 45%,rgba(44,28,28,.35)),url('${photo.image}')` }}><figcaption>{photo.label}</figcaption></figure>)}</div><p className="photo-note">Replace these sample photographs in <code>public/images</code> with your own.</p></section>
+    <section className="gallery section" aria-labelledby="gallery-heading">
+      <p className="eyebrow">Moments we treasure</p>
+      <h2 id="gallery-heading">Our <em>little world</em></h2>
+      <div className="gallery-grid">
+        {invitation.gallery.map(photo => (
+          <figure className="gallery-photo" key={photo.image}>
+            <Image
+              src={photo.image}
+              alt={photo.alt}
+              width={1122}
+              height={1402}
+              sizes="(max-width: 700px) 45vw, (max-width: 1000px) 31vw, 288px"
+            />
+          </figure>
+        ))}
+      </div>
+    </section>
 
     <section className="venue section" aria-labelledby="venue-heading">
       <p className="venue-kicker">Wedding venue</p>
