@@ -114,10 +114,55 @@ body{background:#f8f0e6 url('/images/paper-linen-tile.webp') repeat;background-s
 .hero h1 i{font-size:.6em;color:#a98a4a;line-height:1.6}.hero .invite-line{margin:5cqw 0 0;font-size:clamp(13px,3.2cqw,20px);color:#61584d}.hero .scroll-cue{position:absolute;bottom:7%;left:0;right:0;font-size:8px;color:#71675c}.hero-monogram{bottom:3%;color:#a98a4a}
 .story-art{position:relative;isolation:isolate;background:#eee4d7;overflow:hidden}.story-book{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}.story-art .art-inner{position:absolute;inset:8% 12%;overflow:hidden;justify-content:flex-end;padding:35px 12px;background:linear-gradient(180deg,#271c1800 28%,#271c184f);z-index:0}.story-art .art-inner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;mix-blend-mode:multiply}.story-art .art-inner span,.story-art .art-inner b,.story-art .art-inner small{position:relative;text-shadow:0 1px 8px #33231d66}.story-art .art-inner b{font-size:60px;margin:8px}
 .dress{display:grid;grid-template-columns:minmax(180px,300px) minmax(240px,390px);gap:clamp(32px,8vw,100px);text-align:left;align-items:center}.dress-photo{width:100%;aspect-ratio:4/5;background:url('/images/attire-homecoming.webp') center/cover no-repeat;box-shadow:12px 14px 0 #ddc9bd}.dress h2{font-size:clamp(42px,5vw,64px)}
-.venue-card{padding:0 0 40px;overflow:hidden}.venue-image{display:block;width:100%;height:230px;object-fit:cover;margin-bottom:28px}.venue-card .venue-icon{margin-top:0}
+.venue {
+  background: #f7f0e3 url('/images/paper-linen-tile.webp') center / 480px repeat;
+  color: #48372c;
+}
+.venue-kicker {
+  margin-bottom: 10px;
+  color: #765526;
+  font: italic 500 23px 'Cormorant Garamond', Georgia, serif;
+}
+.venue h2 {
+  margin: 0 0 12px;
+  font-size: clamp(36px, 7vw, 56px);
+}
+.venue-address {
+  max-width: 390px;
+  margin: 0 auto 28px;
+  color: #685748;
+  font: 500 clamp(18px, 4.5vw, 23px)/1.4 'Cormorant Garamond', Georgia, serif;
+}
+.venue-map-frame {
+  max-width: 620px;
+  margin: 0 auto 24px;
+  padding: 5px;
+  border: 1px solid #c8af80;
+  border-radius: 20px;
+  background: #fff9ee;
+}
+.venue-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 68vw, 385px);
+  border: 0;
+  border-radius: 14px;
+}
+.venue-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  border-radius: 100px;
+  background: #8a1c35;
+  color: #fff;
+  font: 600 11px 'Montserrat', sans-serif;
+  letter-spacing: .14em;
+}
+.venue-map-link:hover { background: #6e142a; }
 .gallery-photo{background-color:#d6b8ab;background-size:cover;background-position:center;min-height:170px}.photo-note{font-size:10px;color:#a5948d;margin-top:24px}
 @media(min-width:768px){.opening-device{width:auto;height:min(94svh,940px);aspect-ratio:9/19.4;padding:12px;border-radius:58px;background:linear-gradient(135deg,#b7b7b5 0,#222 9%,#080808 18%,#161616 90%,#777);border:1px solid #777;box-shadow:0 35px 90px #392f2566,0 0 0 2px #dedbd4}.opening-card{border-radius:44px;box-shadow:inset 0 0 0 2px #050505}.opening-film{border-radius:42px}.device-status{position:absolute;z-index:2;top:0;left:0;right:0;height:52px;padding:0 42px;display:flex;align-items:center;gap:7px;background:#fbf9f5;color:#272727;border-radius:42px 42px 0 0;font:600 14px Arial,sans-serif}.device-status b{margin-right:auto}.device-signal{display:flex;align-items:flex-end;gap:2px;height:12px}.device-signal i{display:block;width:3px;background:#282828;border-radius:2px}.device-signal i:nth-child(1){height:4px}.device-signal i:nth-child(2){height:6px}.device-signal i:nth-child(3){height:9px}.device-signal i:nth-child(4){height:12px}.device-wifi{font-size:16px;transform:rotate(-45deg)}.device-battery{width:20px;height:10px;border:1.5px solid #282828;border-radius:3px;position:relative}.device-battery:before{content:'';position:absolute;inset:2px;background:#282828;border-radius:1px}.device-battery:after{content:'';position:absolute;right:-3px;top:2px;width:2px;height:4px;background:#282828;border-radius:0 2px 2px 0}.device-island{display:block;position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:22px;background:#050505}.device-home{position:absolute;z-index:2;bottom:0;left:0;right:0;height:26px;display:grid;place-items:center;background:#fbf9f5;border-radius:0 0 42px 42px}.device-home span{width:126px;height:4px;border-radius:4px;background:#171717}.opening-copy{bottom:8%}.opening-overlay{background:#f8f0e6 url('/images/paper-linen.webp') center/cover}.hero{border-radius:16px;box-shadow:0 20px 70px #544a3820}}
-@media(max-width:700px){.dress{grid-template-columns:1fr 1fr;gap:25px}.dress-photo{max-width:260px}.venue-image{height:200px}}
+@media(max-width:700px){.dress{grid-template-columns:1fr 1fr;gap:25px}.dress-photo{max-width:260px}}
 @media(max-width:420px){.dress{display:grid;text-align:left}.dress-photo{width:100%}.opening-trigger{width:78px;height:78px}}
 @media(prefers-reduced-motion:reduce){.opening-copy small{animation:none}.opening-overlay{transition:none}}
 

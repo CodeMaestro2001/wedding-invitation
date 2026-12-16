@@ -166,7 +166,23 @@ export function Invitation() {
 
     <section className="gallery section"><p className="eyebrow">Moments we treasure</p><h2>Our <em>little world</em></h2><div className="gallery-grid">{invitation.gallery.map((photo, i) => <figure className={`gallery-photo photo-${i + 1}`} key={photo.label} style={{ backgroundImage: `linear-gradient(180deg,transparent 45%,rgba(44,28,28,.35)),url('${photo.image}')` }}><figcaption>{photo.label}</figcaption></figure>)}</div><p className="photo-note">Replace these sample photographs in <code>public/images</code> with your own.</p></section>
 
-    <section className="venue section"><p className="eyebrow">Where we celebrate</p><h2>The <em>venue</em></h2><div className="venue-card"><div className="venue-icon">⌖</div><h3>{invitation.event.venue}</h3><p>{invitation.event.address}</p><a className="text-link" href={invitation.event.mapsUrl} target="_blank" rel="noreferrer">Open in Maps ↗</a></div></section>
+    <section className="venue section" aria-labelledby="venue-heading">
+      <p className="venue-kicker">Wedding venue</p>
+      <h2 id="venue-heading">{invitation.event.venue}</h2>
+      <address className="venue-address">{invitation.event.address}</address>
+      <div className="venue-map-frame">
+        <iframe
+          src={invitation.event.mapEmbedUrl}
+          title={`Google Maps location for ${invitation.event.venue}`}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      </div>
+      <a className="button venue-map-link" href={invitation.event.mapsUrl} target="_blank" rel="noreferrer">
+        Open in Maps <span aria-hidden="true">↗</span>
+      </a>
+    </section>
 
     <section className="rsvp section" id="rsvp"><p className="eyebrow">Kindly reply by {invitation.event.rsvpDeadline}</p><h2>Will you <em>join us?</em></h2><p className="intro">It would mean so much to have you with us. Please let us know if you can join the celebration.</p><RSVP /></section>
 

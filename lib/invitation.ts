@@ -1,3 +1,5 @@
+const venueCoordinates = encodeURIComponent("7.0541,80.2576");
+
 export const invitation = {
   couple: {
     first: "Mr. Pasindu Nuwaragedara",
@@ -13,7 +15,8 @@ export const invitation = {
     maxGuests: 4,
     venue: "Ananda Caterers",
     address: "3787+HG2, Kegalle-Bulathkohupitiya-Karawanella Hwy, Ruwanwella, Sri Lanka",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=7.0541%2C80.2576",
+    mapsUrl: `https://www.google.com/maps/search/?api=1&query=${venueCoordinates}`,
+    mapEmbedUrl: `https://maps.google.com/maps?q=${venueCoordinates}&z=16&output=embed`,
   },
   dressCode: "Evening formal. We would love to see you in red, blush, champagne or ivory.",
   story: "Some stories begin with a chance meeting. Ours grew into a friendship, a love, and a home we cannot wait to celebrate with you.",
