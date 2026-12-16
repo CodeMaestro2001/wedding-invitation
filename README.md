@@ -7,10 +7,10 @@ A single page wedding invitation built with Next.js and Supabase. The page inclu
 1. Install Node.js 20.9 or later.
 2. Copy `.env.example` to `.env.local` and add the project URL and anon key from Supabase.
 3. In Supabase SQL Editor, run `supabase/schema.sql`.
-4. In Supabase Auth settings, disable public sign-ups, set the site URL and add `http://localhost:3000/admin` as a redirect URL. Invite your admin email from the Supabase dashboard.
+4. Set `ADMIN_PASSWORD` to a strong, unique password and `SUPABASE_SERVICE_ROLE_KEY` to the project's Supabase secret or legacy service-role key in `.env.local`. Enter that password on `/admin`.
 5. Run `npm install`, then `npm run dev`.
 
-The RSVP page writes through the public anon key; row-level security permits inserts while keeping submitted replies private. Only invited, authenticated users can read replies. Never expose a Supabase service-role key in this app.
+The RSVP page writes through the public anon key. The admin page reads replies on the server after verifying the password. Keep `ADMIN_PASSWORD` and `SUPABASE_SERVICE_ROLE_KEY` server-only.
 
 ## Customize
 
@@ -21,4 +21,4 @@ The RSVP page writes through the public anon key; row-level security permits ins
 
 ## Deploy
 
-Deploy to Vercel or another Next.js host, configure the two `NEXT_PUBLIC_SUPABASE_*` variables, and set the production domain as the Supabase Auth site URL and allowed redirect URL. Use HTTPS in production.
+Deploy to Vercel or another Next.js host and configure the two `NEXT_PUBLIC_SUPABASE_*` variables, `ADMIN_PASSWORD`, and `SUPABASE_SERVICE_ROLE_KEY`.

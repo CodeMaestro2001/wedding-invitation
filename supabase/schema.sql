@@ -13,6 +13,7 @@ create table if not exists public.rsvps (
 alter table public.rsvps enable row level security;
 
 grant insert (name, attendance, guest_count) on public.rsvps to anon, authenticated;
+grant select on public.rsvps to service_role;
 
 -- Public visitors may submit a reply, but cannot read, update, or delete replies.
 drop policy if exists "Anyone can submit an RSVP" on public.rsvps;
@@ -24,10 +25,7 @@ create policy "Anyone can submit an RSVP"
       or (attendance = 'declined' and guest_count = 0))
   );
 
--- With public sign-ups disabled, only manually invited admin accounts can sign in.
+-- RSVP reads go through the password-protected server dashboard.
 drop policy if exists "Authenticated admins can view RSVPs" on public.rsvps;
-create policy "Authenticated admins can view RSVPs"
-  on public.rsvps for select to authenticated
-  using (true);
 
 commit;
