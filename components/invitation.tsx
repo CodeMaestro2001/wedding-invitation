@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { invitation, calendarUrl } from "@/lib/invitation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { WeddingDateReveal } from "./wedding-date-reveal";
+import { invitation, calendarUrl, weddingDateLabel, weddingTimeLabel, weddingDateParts } from "@/lib/invitation";
 import { createClient } from "@/lib/supabase/client";
 
 function Countdown() {
@@ -23,21 +24,40 @@ function Countdown() {
 function RSVP() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
-  async function submit(formData: FormData) {
-    setSending(true); setStatus("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setStatus("");
     const name = String(formData.get("name") || "").trim();
     const attendance = String(formData.get("attendance") || "");
     const guestCount = Number(formData.get("guest_count"));
     if (name.length < 2 || name.length > 120 || !["accepted", "declined"].includes(attendance) || !Number.isInteger(guestCount) || guestCount < 1 || guestCount > invitation.event.maxGuests) {
-      setStatus("Please check your name and guest count."); setSending(false); return;
+      setStatus("Please check your name, attendance choice, and guest count.");
+      return;
     }
-    const supabase = createClient();
-    const { error } = await supabase.from("rsvps").insert({ name, attendance, guest_count: attendance === "accepted" ? guestCount : 0 });
-    setStatus(error ? "We could not send your reply just now. Please try again." : "Thank you — your reply has been received.");
-    if (!error) (document.getElementById("rsvp-form") as HTMLFormElement)?.reset();
-    setSending(false);
+
+    setSending(true);
+    try {
+      const { error } = await createClient().from("rsvps").insert({
+        name,
+        attendance,
+        guest_count: attendance === "accepted" ? guestCount : 0,
+      });
+
+      if (error) throw error;
+
+      form.reset();
+      setStatus("Thank you — your reply has been received.");
+    } catch {
+      setStatus("We could not send your reply. Your details are still here so you can try again.");
+    } finally {
+      setSending(false);
+    }
   }
-  return <form id="rsvp-form" action={submit} className="rsvp-form">
+  return <form id="rsvp-form" onSubmit={submit} className="rsvp-form">
     <label>Your full name<input name="name" required minLength={2} maxLength={120} placeholder="Your name" /></label>
     <fieldset><legend>Will you join us?</legend><label className="radio"><input type="radio" name="attendance" value="accepted" required /> Joyfully accepts</label><label className="radio"><input type="radio" name="attendance" value="declined" /> Regretfully declines</label></fieldset>
     <label>Number of guests (including yourself)<select name="guest_count" defaultValue="1">{Array.from({ length: invitation.event.maxGuests }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label>
@@ -69,7 +89,7 @@ export function Invitation() {
   function downloadCalendar() {
     const link = document.createElement("a");
     link.href = calendarUrl();
-    link.download = "pasindu-and-anjali.ics";
+    link.download = "pasindu-and-dilumika.ics";
     link.click();
   }
   function toggleMusic() {
@@ -94,7 +114,7 @@ export function Invitation() {
         <div className="device-status" aria-hidden="true"><b>9:41</b><span className="device-signal"><i /><i /><i /><i /></span><span className="device-wifi">◔</span><span className="device-battery" /></div>
         <span className="device-island" aria-hidden="true" />
         <video ref={openingVideo} className="opening-film" src="/media/opening-v4.mp4" poster="/media/opening-poster.webp" muted playsInline preload="auto" onEnded={finishOpening} aria-hidden="true" />
-        <div className="opening-copy"><span>Dear Mr &amp; Mrs Silva</span><small>{openingPlaying ? "Opening your invitation…" : "Tap the seal to open"}</small></div>
+        <div className="opening-copy"><span>Dear family &amp; friends</span><small>{openingPlaying ? "Opening your invitation…" : "Tap the seal to open"}</small></div>
         <div className="device-home" aria-hidden="true"><span /></div>
       </div></div>
     </div>}
@@ -103,15 +123,44 @@ export function Invitation() {
     <section className="hero">
       <video className="hero-film" src="/media/hero-homecoming.mp4" poster="/media/hero-poster.jpg" muted loop playsInline autoPlay preload="auto" aria-hidden="true" />
       <div className="hero-glow" />
-      <div className="hero-copy"><p className="eyebrow">Together with our families</p><h1>{invitation.couple.first}<i>&</i>{invitation.couple.second}</h1><p className="parents">{invitation.couple.parentsFirst}<br /><span>&</span><br />{invitation.couple.parentsSecond}</p><p className="invite-line">Joyfully invite you to our homecoming</p><a className="scroll-cue" href="#welcome">Discover our invitation <span>↓</span></a></div>
+      <div className="hero-copy">
+        <p className="eyebrow">Together with our families</p>
+        <h1>
+          <span className="hero-name">{invitation.couple.bride.givenName}</span>
+          <span className="hero-family-label">Daughter of</span>
+          <span className="hero-parent-name">{invitation.couple.bride.father}</span>
+          <i>&amp;</i>
+          <span className="hero-name">{invitation.couple.groom.givenName}</span>
+          <span className="hero-family-label">Son of</span>
+          <span className="hero-parent-name">{invitation.couple.groom.father}</span>
+        </h1>
+        <p className="invite-line">Joyfully invite you to our wedding</p>
+      </div>
+      <a className="scroll-cue" href="#welcome">Discover our invitation <span>↓</span></a>
       <div className="hero-monogram">{invitation.couple.initials}</div>
     </section>
 
-    <section className="welcome section" id="welcome"><p className="eyebrow">Dear family & friends</p><h2>With full hearts,<br /><em>we’re coming home.</em></h2><p className="intro">We would be so happy to celebrate this special day with you.</p><Countdown /><p className="count-label">Counting down to our <strong>homecoming</strong></p><div className="ornament">✦　·　✦</div></section>
+    <section className="welcome section" id="welcome">
+      <h2>With full hearts,<br /><em>we’re getting married.</em></h2>
+      <Countdown />
+      <p className="count-label">Counting down to our <strong>wedding</strong></p>
+      <WeddingDateReveal />
+    </section>
 
     <section className="story section"><div className="story-art"><img className="story-book" src="/images/story-book.webp" alt="" /><div className="art-inner"><video src="/media/story-couple.webm" poster="/media/story-poster.webp" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" /><span>Our story</span><b>{invitation.couple.initials}</b><small>A love in bloom</small></div></div><div className="story-copy"><p className="eyebrow">How it began</p><h2>A story still<br /><em>unfolding.</em></h2><p>{invitation.story}</p><div className="signature">With love, {invitation.couple.first} & {invitation.couple.second}</div></div></section>
 
-    <section className="celebration section" id="celebration"><p className="eyebrow">{invitation.event.dateLabel}</p><h2>The <em>celebration</em></h2><div className="timeline">{invitation.schedule.map((item, index) => <article className="timeline-item" key={item.title}><span className="timeline-number">0{index + 1}</span><div><p className="time">{item.time}</p><h3>{item.title}</h3><p>{item.detail}</p><small>{invitation.event.venue}</small></div></article>)}</div><button type="button" className="button button-outline" onClick={downloadCalendar}>Save our date</button></section>
+    <section className="celebration section" id="celebration">
+      <p className="eyebrow">{weddingDateLabel}</p>
+      <h2>The <em>celebration</em></h2>
+      <div className="timeline">
+        <article className="timeline-item" style={{ display: "block" }}>
+          <p className="time"><time dateTime={invitation.event.date}>{weddingTimeLabel}</time> Sri Lanka time</p>
+          <h3>Wedding celebration</h3>
+          <small>{invitation.event.venue}</small>
+        </article>
+      </div>
+      <button type="button" className="button button-outline" onClick={downloadCalendar}>Save our date</button>
+    </section>
 
     <section className="dress section"><div className="dress-photo" role="img" aria-label="Evening formal attire inspiration" /><div><p className="eyebrow">What to wear</p><h2>Evening <em>formal</em></h2><p>{invitation.dressCode}</p><div className="swatches"><span /><span /><span /><span /></div></div></section>
 
@@ -121,6 +170,6 @@ export function Invitation() {
 
     <section className="rsvp section" id="rsvp"><p className="eyebrow">Kindly reply by {invitation.event.rsvpDeadline}</p><h2>Will you <em>join us?</em></h2><p className="intro">It would mean so much to have you with us. Please let us know if you can join the celebration.</p><RSVP /></section>
 
-    <footer className="footer"><div className="footer-date">30 <i>·</i> 01 <i>·</i> 2027</div><p>Coming home, with love.</p><div className="footer-monogram">{invitation.couple.initials}</div><strong>{invitation.couple.first} & {invitation.couple.second}</strong><a href="/admin" className="admin-link">Admin</a></footer>
+    <footer className="footer"><div className="footer-date">{weddingDateParts[0]} <i>·</i> {weddingDateParts[1]} <i>·</i> {weddingDateParts[2]}</div><p>Coming home, with love.</p><div className="footer-monogram">{invitation.couple.initials}</div><strong>{invitation.couple.first} & {invitation.couple.second}</strong><a href="/admin" className="admin-link">Admin</a></footer>
   </main>;
 }

@@ -1,6 +1,6 @@
 # Wedding invitation
 
-A single page wedding invitation built with Next.js and Supabase. The page includes the opening-seal animation, looping homecoming film, story clip, gallery and section imagery from the linked Ivory Heart Homecoming sample. The sample event details in `lib/invitation.ts` are placeholders to replace with your names, venue, schedule, RSVP deadline, guest limit and photos. Before publishing, replace sample media with your own or otherwise authorized media.
+A single page wedding invitation built with Next.js and Supabase. The page includes the opening-seal animation, looping hero film, story clip, gallery and section imagery inspired by the linked Ivory Heart sample. The sample event details in `lib/invitation.ts` are placeholders to replace with your names, venue, schedule, RSVP deadline, guest limit and photos. Before publishing, replace sample media with your own or otherwise authorized media.
 
 ## Run locally
 
