@@ -170,6 +170,25 @@ export function Invitation() {
 
     <section className="rsvp section" id="rsvp"><p className="eyebrow">Kindly reply by {invitation.event.rsvpDeadline}</p><h2>Will you <em>join us?</em></h2><p className="intro">It would mean so much to have you with us. Please let us know if you can join the celebration.</p><RSVP /></section>
 
-    <footer className="footer"><div className="footer-date">{weddingDateParts[0]} <i>·</i> {weddingDateParts[1]} <i>·</i> {weddingDateParts[2]}</div><p>Coming home, with love.</p><div className="footer-monogram">{invitation.couple.initials}</div><strong>{invitation.couple.first} & {invitation.couple.second}</strong><a href="/admin" className="admin-link">Admin</a></footer>
+    <footer className="footer">
+      <div className="footer-content">
+        <p className="footer-kicker">Save the date</p>
+        <time className="footer-date" dateTime={invitation.event.date} aria-label={weddingDateLabel}>
+          {weddingDateParts[0]} <span aria-hidden="true">·</span> {weddingDateParts[1]} <span aria-hidden="true">·</span> {weddingDateParts[2]}
+        </time>
+        <p className="footer-message">With love, always.</p>
+        <div className="footer-monogram" aria-hidden="true">
+          {invitation.couple.bride.givenName[0]}<span>&amp;</span>{invitation.couple.groom.givenName[0]}
+        </div>
+        <p className="footer-names">{invitation.couple.bride.givenName} &amp; {invitation.couple.groom.givenName}</p>
+      </div>
+      <div className="footer-meta">
+        <a className="footer-credit" href="https://wa.me/94781944127" target="_blank" rel="noopener noreferrer"
+          aria-label="Developed by OptiWebGlobal. Chat on WhatsApp.">
+          Developed by <strong>OptiWebGlobal</strong>
+        </a>
+        <a href="/admin" className="admin-link">Admin</a>
+      </div>
+    </footer>
   </main>;
 }
