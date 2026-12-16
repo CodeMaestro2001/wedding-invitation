@@ -2,7 +2,7 @@
 
 A single page wedding invitation built with Next.js and Supabase. The page includes the opening-seal animation, looping hero film, story clip, gallery and section imagery inspired by the linked Ivory Heart sample. The sample event details in `lib/invitation.ts` are placeholders to replace with your names, venue, schedule, RSVP deadline, guest limit and photos. Before publishing, replace sample media with your own or otherwise authorized media.
 
-## Run locally
+## Run locallyy
 
 1. Install Node.js 20.9 or later.
 2. Copy `.env.example` to `.env.local` and add the project URL and anon key from Supabase.
